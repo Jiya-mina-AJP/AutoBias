@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AutoBias — ML Fairness Platform</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Inter:ital,wght@0,400;0,500;0,600;1,400&family=Cabinet+Grotesk:wght@700;800;900&display=swap" rel="stylesheet" />
+
+    <!-- Prevent theme flash: set data-theme before React mounts -->
+    <script>
+      (function(){
+        try {
+          var t = localStorage.getItem('ab-theme');
+          if (t === 'light') document.documentElement.setAttribute('data-theme','light');
+        } catch(e){}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

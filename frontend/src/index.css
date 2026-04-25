@@ -1,0 +1,342 @@
+﻿@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Inter:wght@400;500;600&display=swap');
+
+/* --- Dark Theme Tokens -------------------------------------------- */
+:root {
+  --bg:            #000000;
+  --bg-panel:      #0a0a0f;
+  --bg-card:       #0d0d14;
+  --bg-card-hover: #111118;
+  --bg-input:      #0d0d14;
+  --hero-bg:       #000000;
+
+  --accent:        #7c3aed;
+  --accent-hover:  #8b5cf6;
+  --accent-bright: #a855f7;
+  --accent-dark:   #4c1d95;
+  --accent-light:  rgba(124, 58, 237, 0.12);
+  --accent-glow:   rgba(124, 58, 237, 0.35);
+
+  --border:        rgba(124, 58, 237, 0.12);
+  --border-subtle: rgba(255, 255, 255, 0.06);
+  --border-hover:  rgba(124, 58, 237, 0.4);
+
+  --text-main:  #f1f5f9;
+  --text-sub:   #cbd5e1;
+  --text-muted: #94a3b8;
+
+  --danger:        #dc2626;
+  --danger-bg:     rgba(220, 38, 38, 0.08);
+  --danger-border: rgba(220, 38, 38, 0.22);
+
+  --font-heading: 'Inter', system-ui, sans-serif;
+  --font-main:    'Inter', system-ui, sans-serif;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 14px;
+  --radius-xl: 16px;
+}
+
+/* Light mode intentionally limited â€” core bg stays dark to prevent white flash */
+[data-theme="light"] {
+  --border:        rgba(124, 58, 237, 0.2);
+  --border-subtle: rgba(124, 58, 237, 0.1);
+  --border-hover:  rgba(124, 58, 237, 0.5);
+  --text-main:  #e2e8f0;
+  --text-sub:   #94a3b8;
+  --text-muted: #64748b;
+  --accent-light: rgba(124, 58, 237, 0.08);
+  --accent-glow:  rgba(124, 58, 237, 0.25);
+}
+
+/* --- Reset & Base ------------------------------------------------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+/* Lock html to pure black regardless of theme toggle */
+html {
+  background: #000000;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #000000;
+  color: #f1f5f9;
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  line-height: 1.7;
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  transition: background-color 0.3s ease;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Inter', sans-serif;
+  color: #ffffff;
+  margin: 0;
+  line-height: 1.15;
+}
+
+p, span, td, th, label, input, textarea, button, div {
+  font-family: 'Inter', sans-serif;
+}
+
+/* Metric value -- font only, color set inline by component */
+.metric-value {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 28px;
+  font-weight: 600;
+}
+
+/* Tables */
+table td { font-size: 14px; color: #f1f5f9; }
+table th { font-size: 12px; color: #94a3b8; letter-spacing: 0.06em; text-transform: uppercase; }
+
+/* Monospace utility */
+.mono { font-family: 'JetBrains Mono', monospace; }
+
+p { margin: 0; }
+
+a {
+  color: var(--accent-bright);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+a:hover { color: var(--text-main); }
+
+/* --- Scrollbar ---------------------------------------------------- */
+* { scrollbar-color: #7c3aed #0d0d14; scrollbar-width: thin; }
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #0d0d14; }
+::-webkit-scrollbar-thumb { background: #7c3aed; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #8b5cf6; }
+
+/* --- Buttons ------------------------------------------------------ */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 0.55rem 1.2rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, box-shadow 0.2s, transform 0.15s;
+  box-shadow: 0 0 0 0 rgba(124, 58, 237, 0);
+  text-decoration: none;
+}
+.btn-primary:hover {
+  background: var(--accent-hover);
+  box-shadow: 0 4px 16px rgba(124, 58, 237, 0.4);
+  transform: translateY(-1px);
+}
+.btn-primary:active { transform: translateY(0); }
+.btn-primary:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: transparent;
+  color: #94a3b8;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-sm);
+  padding: 0.55rem 1.1rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s, background 0.2s;
+  text-decoration: none;
+}
+.btn-secondary:hover {
+  color: #f1f5f9;
+  border-color: rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.04);
+}
+.btn-secondary:disabled { opacity: 0.4; cursor: not-allowed; }
+
+/* --- Form inputs -------------------------------------------------- */
+.form-input,
+.form-select {
+  width: 100%;
+  background: var(--bg-input);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  color: var(--text-main);
+  padding: 0.55rem 0.85rem;
+  font-size: 0.875rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  outline: none;
+  appearance: none;
+}
+.form-input:focus,
+.form-select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.15);
+}
+.form-input::placeholder { color: var(--text-muted); opacity: 0.6; }
+
+/* --- Cards -------------------------------------------------------- */
+.glass-panel {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  padding: 1.5rem;
+}
+
+.glass-panel-sm {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 1rem 1.25rem;
+}
+
+/* --- Status badges ------------------------------------------------ */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 20px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.badge-pass   { background: rgba(74,222,128,0.1); color: #4ade80; border: 1px solid rgba(74,222,128,0.2);   }
+.badge-warn   { background: rgba(251,191,36,0.1); color: #fbbf24; border: 1px solid rgba(251,191,36,0.2);   }
+.badge-fail   { background: rgba(248,113,113,0.1);color: #f87171; border: 1px solid rgba(248,113,113,0.2);  }
+.badge-purple { background: rgba(124,58,237,0.12); color: #a78bfa; border: 1px solid rgba(124,58,237,0.2);  }
+
+/* --- Progress bar ------------------------------------------------- */
+.progress-bar { height: 4px; background: rgba(255,255,255,0.06); border-radius: 2px; overflow: hidden; }
+.progress-fill { height: 100%; background: var(--accent); border-radius: 2px; transition: width 0.4s ease; }
+
+/* --- Wizard layout ------------------------------------------------ */
+.wizard-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: #000000;
+}
+
+.wizard-nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 2.5rem;
+  height: 60px;
+  background: #000000;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.steps-indicator {
+  display: flex;
+  align-items: center;
+  gap: 0.15rem;
+}
+
+.step-dot {
+  font-size: 13px;
+  font-weight: 500;
+  color: #475569;
+  padding: 0.35rem 0.85rem;
+  border-radius: var(--radius-sm);
+  transition: color 0.2s, background 0.2s;
+  position: relative;
+}
+.step-dot.active { color: #ffffff; background: rgba(124,58,237,0.12); }
+.step-dot.done   { color: #7c3aed; }
+
+.wizard-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 5rem 32px 4rem;
+}
+
+.step-wrapper {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* --- Nav buttons at step bottom ----------------------------------- */
+.nav-buttons {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+/* --- Upload drop zone --------------------------------------------- */
+.drop-zone {
+  border: 2px dashed rgba(124, 58, 237, 0.25);
+  border-radius: var(--radius-lg);
+  padding: 2.5rem 2rem;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+}
+.drop-zone:hover,
+.drop-zone.drag-over {
+  border-color: var(--accent);
+  background: rgba(124, 58, 237, 0.04);
+}
+
+/* --- File pill ---------------------------------------------------- */
+.file-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: rgba(124, 58, 237, 0.1);
+  border: 1px solid rgba(124, 58, 237, 0.2);
+  border-radius: 20px;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.78rem;
+  color: #a78bfa;
+  max-width: 200px;
+}
+.file-pill span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* --- Misc helpers ------------------------------------------------- */
+.text-accent       { color: var(--accent-bright); }
+.text-muted        { color: var(--text-muted); }
+.text-white        { color: #ffffff; }
+.surface           { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); }
+.divider           { height: 1px; background: rgba(255,255,255,0.06); margin: 1rem 0; }
+.sr-only           { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
+
+/* --- Nav user tag ------------------------------------------------- */
+.nav-user-tag {
+  font-size: 13px;
+  color: #64748b;
+  padding: 0.25rem 0.6rem;
+  background: rgba(255,255,255,0.04);
+  border-radius: 20px;
+  border: 1px solid rgba(255,255,255,0.06);
+}
+
+/* --- Animations --------------------------------------------------- */
+@keyframes fadeIn  { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes pulse   { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+@keyframes shimmer { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
+@keyframes spin    { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+.animate-fade-in   { animation: fadeIn 0.35s ease forwards; }
+.animate-pulse     { animation: pulse 2s ease-in-out infinite; }
+.animate-spin      { animation: spin 0.8s linear infinite; }

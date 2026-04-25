@@ -1,0 +1,22 @@
+# IDEs and Editors
+.vscode/
+.idea/
+.DS_Store
+
+# Python / Backend
+backend/venv/
+backend/__pycache__/
+backend/*.pyc
+backend/.env
+backend/.pytest_cache/
+backend/alembic.ini
+
+# Node / Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.env
+frontend/.env.local
+
+# Build files
+*.log
+logs.txt
